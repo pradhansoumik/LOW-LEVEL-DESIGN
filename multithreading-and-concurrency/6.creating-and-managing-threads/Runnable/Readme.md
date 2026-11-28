@@ -1,16 +1,15 @@
-# Implementing Multithreading by Using the Runnable Interface
+## Implementing Multithreading by Using the Runnable Interface
 
-In Java, another common way to implement multithreading is by using the **`Runnable` interface**.
-
-Unlike extending the `Thread` class, implementing `Runnable` decouples the task definition from the actual thread execution mechanism. The `Runnable` interface represents a task designed to be executed concurrently, but it does not manage the thread lifecycle itself. To run the task, we must pass the `Runnable` object into a `Thread` instance.
+In Java, another way to implement multithreading is by using the Runnable interface. Unlike the Thread class approach, where we extend Thread, the Runnable interface allows us to define a task that can be executed by multiple threads. The Runnable interface represents a task that can be executed concurrently, but it does not manage the thread itself.
+We need to pass it to a Thread object for execution.
 
 ### Key Concepts
 
-- **`Runnable` Interface**: A functional interface that contains a single abstract method, `run()`. By implementing this interface, you isolate the task's logic from the thread infrastructure.
-- **`run()` Method**: You provide the task's specific execution code inside this method, which is invoked when the thread starts.
-- **`Thread` Class**: While `Runnable` defines *what* the task is, the `Thread` class is responsible for *how* it executes. It handles the low-level operating system thread allocation.
-- **`start()` Method**: This method spins up the thread and internally calls the `Runnable` object's `run()` method.
-- **`join()` Method**: Similar to the previous approach, `join()` forces the calling thread to wait until the target thread completely finishes its execution.
+- **`Runnable` Interface**:  The Runnable interface is a functional interface that contains a single method, `run()`. By implementing this interface, we can define the task to be executed by a thread. The `run()` method contains the code that will be executed concurrently.
+- **`run()` Method**:  Unlike the Thread class, where we override `run()` directly, in this case, we provide the task's code by implementing the `run()` method of the Runnable interface.
+- **`Thread` Class**:  While Runnable defines the task, the actual thread of execution is created by passing the Runnable object to a Thread object. The Thread class is responsible for managing and executing the thread.
+- **`start()` Method**: The start() method is used to begin the thread's execution. It internally calls the `run()` method.
+- **`join()` Method**: Similar to the Thread class, `join()` is used to ensure that the main thread waits for the other threads to finish before continuing.
 
 ---
 
@@ -97,25 +96,25 @@ class Main {
 - **Thread Creation**: Instead of subclassing `Thread`, we create instances of `Thread` and pass a `Runnable` object to the constructor. The `Thread` class remains responsible for managing and executing the task defined in the `run()` method.
 - **Thread Execution**: The `start()` method begins the execution of the thread, invoking the `run()` method in a separate thread of execution. The `join()` method ensures the main thread waits for all tasks to finish before printing *"All tasks completed."*
 
-The above code demonstrates three concurrent tasks running on separate threads by implementing the `Runnable` interface.
+The above code demonstrates three concurrent tasks: sending an SMS, sending an email, and calculating the ETA, each using a separate thread by implementing the Runnable interface.
 
 ---
 
 **Advantages of Using Runnable**
 
-- **Separation of Concerns**: By using `Runnable`, we separate the core task logic from thread management. This makes it significantly easier to reuse or share the same task across multiple threads.
-- **Flexibility**: Since a `Runnable` can be passed to any `Thread` object, it provides more structural flexibility compared to extending the `Thread` class. Furthermore, Java only allows single class inheritance; by implementing an interface, your class is still free to extend another parent class while supporting multiple interfaces.
+- **Separation of Concerns**: By using `Runnable`, we separate the core task logic from thread management. This is particularly useful when you need to share the same task between multiple threads.
+- **Flexibility**: Since Runnable can be passed to any Thread object, it provides more flexibility compared to extending the Thread class. You can implement multiple interfaces along with Runnable, whereas extending Thread limits you to just the Thread class.
 
----
 
 **Demerit: No Return Type in the `run()` Method**
 
-Just like extending the `Thread` class, a primary limitation of the `Runnable` interface in Java is that the `run()` method has a `void` return type and **cannot return a value**. If your task computes a necessary result—like generating an ETA string—you cannot directly pass that value back to the caller from the `run()` method.
+A limitation of the Runnable interface in Java is that the run() method cannot return a value (because it's void). This means that if you need to return a result, like an ETA string, you cannot directly do so from the run() method.
 
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+> Note: This is a key drawback of using the Runnable interface for tasks that require returning values.
+
 ---
 
-## Other Ways to Implement Multithreading in Java
+## Other Ways (Runnable) to Implement Multithreading in Java
 
 In addition to the methods we've discussed so far, there are other ways to implement multithreading in Java. These methods offer different levels of simplicity and flexibility, depending on the task at hand.
 
@@ -201,7 +200,7 @@ In this pattern, tasks are initiated (*fired*), but the system doesn't wait for 
 
 This approach works exceptionally well when:
 - The result of the background task is not critical to the immediate next steps of the application.
-- The background tasks do not need to communicate their results back to the main invoking thread (e.g., logging, background cleanup, sending basic notifications).
+- when tasks do not need to communicate their results back to the main thread.
 - For instance, sending SMS, emails, or calculating an ETA can be handled using the Runnable method without waiting for confirmation of completion.
 
 However, while the `Runnable` method is great for these decoupled scenarios, it hits a wall when a computed outcome is required by the main thread. This is where the `Callable` interface comes into play. In the next section, we will explore how to use `Callable` to handle tasks that require returning results.

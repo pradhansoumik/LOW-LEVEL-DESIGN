@@ -112,14 +112,14 @@ This is where **multithreading** comes into play. By executing tasks concurrentl
 
 In Java, multithreading can be implemented using many different ways. One such way is by creating a subclass of the `Thread` class and overriding its `run()` method. Each thread will execute the code inside the `run()` method, allowing concurrent execution of tasks.
 
-### Key Concepts
+#### Key Concepts
 
 - **Thread Class**: The `Thread` class is used to represent a thread in Java. By extending the `Thread` class, we can override its `run()` method to specify the operations or actions that the thread will perform. In other words, the `run()` method contains the code that defines what the thread will do when it is executed.
 - **`start()` Method**: This method is used to spawn and start a new thread of execution. It internally handles the thread lifecycle allocation and calls the `run()` method asynchronously.
 - **`join()` Method**: This method forces the calling thread (often the main thread) to pause and wait for the target thread to finish its execution before proceeding.
 
 
-### Code
+#### Code
 
 ```java
 import java.util.*;
