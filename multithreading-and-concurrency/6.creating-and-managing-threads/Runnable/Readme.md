@@ -192,7 +192,7 @@ Lambda expressions are especially helpful when you need to pass short, temporary
 
 ---
 
-## Fire and Forget: A Pattern in Multithreading
+### Fire and Forget: A Pattern in Multithreading
 
 Both the `Runnable` interface and the `Thread` class naturally follow the **Fire and Forget** architectural pattern.
 

@@ -1,4 +1,4 @@
-# Implementing Multithreading by Using the Callable Interface and Future
+## Implementing Multithreading by Using the Callable Interface and Future
 
 In Java, the **`Callable` interface** provides an enhanced way to implement multithreading when you need tasks to return a result. Unlike the previously discussed methods, which do not return any result, `Callable` allows the thread to return a value once the task completes. However, since the `run()` method of `Runnable` cannot return a result (it’s `void`), the `Callable` interface provides a `call()` method, which can return any type of value.
 
@@ -18,8 +18,10 @@ In addition, **`Future`** is an interface that represents the result of an async
 import java.util.concurrent.*;
 
 // Implementing Callable to calculate ETA (only this task requires a return value)
-class ETACalculationTask implements Callable<String> {
-    public String call() throws InterruptedException {
+class ETACalculationTask implements Callable<String>
+{
+    public String call() throws InterruptedException
+    {
         Thread.sleep(5000); // Simulate 5-second delay for ETA calculation
         System.out.println("Calculation ETA using Callable.");
         return "ETA: 25 minutes"; // Return the ETA result
@@ -27,7 +29,8 @@ class ETACalculationTask implements Callable<String> {
 }
 
 // Implementing Runnable to send SMS (no return value required)
-class SMSTask implements Runnable {
+class SMSTask implements Runnable
+{
     public void run() {
         try {
             Thread.sleep(2000); // Simulate 2-second delay for SMS
@@ -39,7 +42,8 @@ class SMSTask implements Runnable {
 }
 
 // Implementing Runnable to send Email (no return value required)
-class EmailTask implements Runnable {
+class EmailTask implements Runnable
+{
     public void run() {
         try {
             Thread.sleep(3000); // Simulate 3-second delay for Email
@@ -50,8 +54,10 @@ class EmailTask implements Runnable {
     }
 }
 
-class Main {
-    public static void main(String[] args) {
+class Main
+{
+    public static void main(String[] args)
+    {
         // Create ExecutorService to manage threads
         ExecutorService executorService = Executors.newFixedThreadPool(3);
 
@@ -67,10 +73,13 @@ class Main {
         executorService.submit(smsTask);
         executorService.submit(emailTask);
 
-        try {
+        try
+        {
             // Get the result from the Future object for ETA
             System.out.println(etaResult.get()); // Wait for ETA task to finish and print result
-        } catch (InterruptedException | ExecutionException e) {
+        }
+        catch (InterruptedException | ExecutionException e)
+        {
             e.printStackTrace();
         }
 
@@ -89,16 +98,16 @@ class Main {
 - **`shutdown()`**: Finally, we call `shutdown()` on the `ExecutorService`. This prevents new tasks from being submitted and allows already submitted tasks to complete before the executor terminates.
 
 ---
-## Future and FutureTask
+### Future and FutureTask
 
-### Using Future to Retrieve Results
+#### Using Future to Retrieve Results
 
 When you submit a task using `Callable`, the `ExecutorService` returns a `Future` object. The `Future` interface provides methods to check the status of a task and retrieve its result once it completes.
 
 #### Key Concepts
 
 **Future Interface**: The `Future` interface represents the result of an asynchronous computation. You can use it to:
-    - **Retrieve the result**: The `get()` method blocks the main thread until the task completes and returns the result.
+    - **Retrieve the result**: The `get()` method blocks the `main thread` until the task completes and returns the result.
     - **Check the status**: Methods like `isDone()` and `isCancelled()` help you check if the task is completed or canceled.
     - **Cancel the task**: The `cancel()` method attempts to cancel the task before it finishes.
 
@@ -154,7 +163,8 @@ class EmailTask implements Runnable {
     }
 }
 
-class Main {
+class Main
+{
     public static void main(String[] args) {
         // Create FutureTask object for ETA calculation task (since it returns a result)
         FutureTask<String> etaTask = new FutureTask<>(new ETACalculationTask());
@@ -180,14 +190,17 @@ class Main {
         emailThread.start();
         System.out.println("Task 3 ongoing...");
 
-        try {
+        try
+        {
             // Get the result from the FutureTask for ETA
             System.out.println((String)etaTask.get()); // Wait for ETA task to finish and print result
 
             // Wait for SMS and Email tasks to finish (no result needed)
             smsThread.join();
             emailThread.join();
-        } catch (InterruptedException | ExecutionException e) {
+        }
+        catch (InterruptedException | ExecutionException e)
+        {
             e.printStackTrace();
         }
 
