@@ -1,10 +1,10 @@
-# Thread Lifecycle Flow
+## Thread Lifecycle Flow
 
 The lifecycle of a thread in Java follows a specific flow as shown in the diagram:
 
-**Thread Lifecycle Flow** → [Thread Lifecycle Flow](/thread-lifecycle.png)
+**Thread Lifecycle Flow** → [Thread Lifecycle Flow](../ThreadLifeCycle/thread-lifecycle.png)
 
-## States in Thread Lifecycle
+### States in Thread Lifecycle
 
 A thread undergoes various states during its execution. These states represent different phases a thread can be in from its creation to termination.
 
@@ -16,7 +16,7 @@ A thread undergoes various states during its execution. These states represent d
 - **Blocked**: The thread is waiting to acquire a monitor lock or resource that is currently held by another thread.
 - **Waiting**: The thread is waiting indefinitely for another thread to perform a specific action (triggered by methods like `wait()` or `join()`).
 - **Timed Waiting**: The thread is waiting for a specific, predefined period of time (triggered by methods like `sleep(time)` or `join(time)`).
-- **Terminated**: The thread has completed its execution or is stopped.The thread has completed its execution or is stopped.
+- **Terminated**: The thread has completed its execution or is stopped. The thread has completed its execution or is stopped.
 
 ---
 
