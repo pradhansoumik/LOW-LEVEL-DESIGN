@@ -29,3 +29,4 @@ Without thread safety, apps can behave unpredictably. Bugs appear that are hard 
 
 **Reference to subsections**
 - [Race Condition](../8.thread-safety-and-synchronization/RaceCondition/Readme.md)
+- [Synchronization](../8.thread-safety-and-synchronization/Synchronization/Readme.md)
