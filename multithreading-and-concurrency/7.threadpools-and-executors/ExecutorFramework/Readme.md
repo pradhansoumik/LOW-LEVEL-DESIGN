@@ -1,10 +1,10 @@
-# Executor Framework
+## Executor Framework
 
 The Executor Framework in Java is a high-level API that provides a simple and flexible mechanism for managing and controlling thread execution. It decouples:
 * **Task Submission**: What you want to do.
 * **Task Execution**: How and when it runs.
 
-allowing you to manage threads more efficiently. This framework is part of Java’s `java.util.concurrent` package and simplifies the process of handling threads. Let's us understand the key concepts of Executor Frameworks first.
+allowing you to manage threads more efficiently. This framework is part of Java’s `java.util.concurrent` package and simplifies the process of handling threads. Let us understand the key concepts of Executor Frameworks first.
 
 ### 1. Executor Interface
 
@@ -40,7 +40,7 @@ The `Executor` interface is the foundation of the Executor Framework. It defines
 * `newSingleThreadExecutor()`: Creates a single-threaded executor.
 
 
-### Code - execute()
+#### Code - execute() example
 
 Here’s a code snippet using the Executor Framework to handle email sending tasks efficiently.
 
@@ -48,12 +48,15 @@ Here’s a code snippet using the Executor Framework to handle email sending tas
 import java.util.concurrent.*;
 
 // Using the newFixedThreadPool to manage threads
-class EmailService {
+class EmailService
+{
     private static final ExecutorService executor = Executors.newFixedThreadPool(10); // Thread pool with 10 threads
 
     // Method to send email
-    public static void sendEmail(String recipient) {
-        executor.execute(() -> {
+    public static void sendEmail(String recipient)
+    {
+        executor.execute(() -> 
+        {
             System.out.println("Sending email to " + recipient + " on " + Thread.currentThread().getName());
             try {
                 // Simulate dummy work (sending an email)
@@ -66,15 +69,17 @@ class EmailService {
     }
 
     // Main method to simulate sending multiple emails
-    public static void main(String[] args) {
-        for (int i = 1; i <= 25; i++) {
+    public static void main(String[] args)
+    {
+        for (int i = 1; i <= 25; i++)
+        {
             sendEmail("user" + i + "@gmail.com");  // Send email to 1000 users
         }
         executor.shutdown();  // Gracefully shut down the executor
     }
 }
 ```
-#### Understanding the Code:
+**Understanding the Code:**
 
 * `ExecutorService executor = Executors.newFixedThreadPool(10);`
   This creates a thread pool with a fixed size of 10 threads. It means the system can process a maximum of 10 email sending tasks concurrently. If more tasks are submitted, they will wait in a queue until a thread becomes available.
@@ -85,7 +90,7 @@ class EmailService {
 * `executor.shutdown();`
   This initiates an orderly shutdown of the executor. It ensures that all submitted tasks are completed before the program terminates.
 
-### Why Use Executor Frameworks?
+#### Why Use Executor Frameworks?
 
 - **Simplified Thread Management**: The framework handles thread creation, task execution, and management for you, reducing boilerplate code.
 - **Efficient Resource Management**: By using thread pools, you avoid the overhead of creating new threads for every task, leading to better performance.
@@ -112,16 +117,14 @@ In Java’s Executor Framework, submitting tasks is a fundamental operation that
 
 Let's understand the `submit()` method through a detailed example in the next section.
 
----
-
 ### Summary: When to Use Each
 
 * **Use `execute()`** for **fire-and-forget** tasks where you don't need a result back and don't need to track task completion status.
-* **Use `submit()`** when you need to **retrieve a result**, track progress, or handle potential exceptions with the help of a `Future` object.
+* **Use `submit()`** when you need to **retrieve a result**, **track progress**, or handle potential exceptions with the help of a `Future` object.
 
 ---
 
-### Code - submit() method
+#### submit() method - code example
 
 In this section, we’ll break down how the submit() method works and how it interacts with the Future object to manage task results. Let's understand this better through the below code:
 
@@ -129,8 +132,10 @@ In this section, we’ll break down how the submit() method works and how it int
 import java.util.concurrent.*;
 
 // Future and Submit example
-class FutureExample {
-    public static void main(String[] args) throws Exception {
+class FutureExample
+{
+    public static void main(String[] args) throws Exception
+    {
         ExecutorService executor = Executors.newFixedThreadPool(2);
 
         Future<Integer> future = executor.submit(() -> {
@@ -147,32 +152,34 @@ class FutureExample {
     }
 }
 ```
-### Key Concepts to Understand:
+#### Key Concepts to Understand:
 
-#### 1. `submit()` Method
+**1. `submit()` Method**
+
 The `submit()` method is a versatile way to submit tasks to an executor. It accepts both `Runnable` and `Callable` tasks:
 * **Runnable**: A task that doesn’t return a result.
 * **Callable**: A task that can return a result (like our example where `77` is returned).
 
 The method returns a `Future` object, which can be used to monitor the task's progress and retrieve the result once it completes.
 
-#### 2. `Future` Object
+**2. `Future` Object**
+
 The `Future` object represents the result of an asynchronous computation. It allows you to:
 * Track the completion of the task.
 * Get the result using `get()`, which blocks the calling thread until the task finishes.
 * Cancel the task if it hasn’t started yet.
 
-#### 3. `get()` Method
-The `get()` method of the `Future` object is blocking, meaning it will pause the calling thread until the task has finished executing and the result is ready.
+**3. `get()` Method**
 
-If the task has already completed, `get()` will return the result immediately. Otherwise, it will wait for the task to finish.
+* The `get()` method of the `Future` object is blocking, meaning it will pause the calling thread until the task has finished executing and the result is ready.
+* If the task has already completed, `get()` will return the result immediately. Otherwise, it will wait for the task to finish.
 
-#### 4. Graceful Shutdown
+**4. Graceful Shutdown**
+
 The `shutdown()` method is used to stop the executor service after all submitted tasks have been completed. It’s important to always call `shutdown()` to release resources and properly shut down the thread pool.
 
----
 
-## Why Use `submit()` and `Future`?
+### Why Use `submit()` and `Future`?
 
 * **Asynchronous Task Execution**: `submit()` allows tasks to run asynchronously, meaning they won’t block the main thread. This is useful for performing background tasks such as handling user requests, processing data, etc.
 * **Result Handling**: The `Future` object provides a way to handle the result of the task, including retrieving the outcome once it's ready.

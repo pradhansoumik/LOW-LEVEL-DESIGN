@@ -1,4 +1,4 @@
-# Thread Starvation and Fairness
+## Thread Starvation and Fairness
 
 In multi-threaded systems, thread starvation and fairness are key concepts that ensure threads are scheduled properly without some being unfairly blocked or neglected.
 
@@ -15,7 +15,9 @@ Thread starvation occurs when a thread is perpetually unable to access the resou
 
 Fairness ensures that all threads get an opportunity to execute, preventing some threads from being permanently blocked. A fair scheduler allocates CPU time evenly across all threads, preventing starvation.
 
-**Fixes for Thread Safety**:
+
+### Fixes for Thread Safety
+
 * Adjusting Thread Priorities
 * Implementing Fair Locks
 * Using Time Slicing or Round Robin Scheduling

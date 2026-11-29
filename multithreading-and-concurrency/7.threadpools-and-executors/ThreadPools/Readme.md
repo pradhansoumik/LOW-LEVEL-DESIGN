@@ -1,4 +1,6 @@
-# Fixed vs Cached vs Scheduled Thread Pools
+## Thread Pools
+
+## Fixed vs Cached vs Scheduled Thread Pools
 
 Java’s `ExecutorService` provides different types of thread pools that help manage and execute tasks in a concurrent environment. The three most common types of thread pools are Fixed Thread Pool, Cached Thread Pool, and Scheduled Thread Pool. Each type has specific use cases, advantages, and disadvantages.
 
@@ -37,8 +39,10 @@ A Cached Thread Pool creates new threads as needed but reuses previously constru
 A Scheduled Thread Pool allows you to schedule tasks with fixed-rate or fixed-delay execution policies. It supports delayed or periodic execution of tasks, making it useful for scheduling tasks at regular intervals or after a specific delay. Let's understand with the code given:
 
 ```java
-class SessionCleaner {
-    public static void main(String[] args) {
+class SessionCleaner
+{
+    public static void main(String[] args)
+    {
         ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
 
         Runnable task = () -> System.out.println("Cleaning up expired sessions...");
@@ -48,23 +52,21 @@ class SessionCleaner {
 }
 ```
 
-#### Explanation
+**Explanation**
 
 In the above example, a session-cleaning task is scheduled to run every 5 seconds, starting immediately (`initialDelay = 0`). This is achieved using `scheduleAtFixedRate()`, which ensures periodic execution using a `ScheduledExecutorService`.
 
-
-#### Use Case
+**Use Case**
 
 Applications that need to perform tasks at fixed intervals or after a certain delay, such as periodic data synchronization, background maintenance tasks, or scheduled jobs.
 
-
-#### Advantages
+**Advantages**
 
 * **Task scheduling**: Allows scheduling tasks with a delay or periodic execution.
 * **Flexible**: Provides methods for scheduling tasks at fixed-rate intervals or with a fixed delay between executions.
 
 
-#### Disadvantages
+**Disadvantages**
 
 * **Less efficient for short-lived tasks**: Not ideal for tasks that are short-lived or don’t need to be scheduled periodically.
 * **Thread management overhead**: Managing scheduled tasks requires additional overhead for tracking execution times and intervals.
