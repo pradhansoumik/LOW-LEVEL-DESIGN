@@ -20,3 +20,6 @@ In a real application, a lock should normally protect only the short operation t
 The `synchronized` keyword remains suitable for many short and straightforward critical sections. When an application needs timed, interruptible, non-blocking, or optionally fair lock acquisition, `ReentrantLock` provides more control.
 
 Before we explore it, we first need to understand the difference between a Lock and a Mutex.
+
+Reference to the subsections:
+- 
