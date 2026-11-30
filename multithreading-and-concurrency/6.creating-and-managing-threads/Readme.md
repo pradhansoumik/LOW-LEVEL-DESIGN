@@ -212,3 +212,4 @@ References for further reading:
 
 - **Runnable** →  [Implementing Multithreading by Using the Runnable Interface](../6.creating-and-managing-threads/Runnable/Readme.md)
 - **Callable** →  [Implementing Multithreading by Using the Callable Interface](../6.creating-and-managing-threads/Callable/Readme.md)
+- **Thread Lifecycle** →  [Understanding Thread Lifecycle in Java](../6.creating-and-managing-threads/ThreadLifeCycle/Readme.md)

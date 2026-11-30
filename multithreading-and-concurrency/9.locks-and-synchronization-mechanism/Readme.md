@@ -21,5 +21,6 @@ The `synchronized` keyword remains suitable for many short and straightforward c
 
 Before we explore it, we first need to understand the difference between a Lock and a Mutex.
 
-Reference to the subsections:
-- 
+**Reference to the subsections:**
+- [Lock vs Mutex](../9.locks-and-synchronization-mechanism/Lock_Vs_Mutex.md)
+- [ReentrantLock](../9.locks-and-synchronization-mechanism/ReentrantLock.md)
