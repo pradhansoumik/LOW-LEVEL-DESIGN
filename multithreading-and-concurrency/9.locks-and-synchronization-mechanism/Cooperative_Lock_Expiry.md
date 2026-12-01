@@ -163,3 +163,6 @@ public class Main {
 - **Actual release matters:** Other threads can acquire the lock only after the owner calls `unlock()`, not merely when the timeout is reached.
 - **Interruption has limitations:** If the owner performs non-interruptible work or ignores interruption, it may continue holding the lock.
 - **Avoid unrelated state flags:** A separate `isLocked` flag can become inconsistent with the real state of the `ReentrantLock`.
+
+**Reference to the Next Note:**
+- [Using tryLock(timeout, unit)](../9.locks-and-synchronization-mechanism/Timed_Wait_with_an_Escape_Hatch.md)
