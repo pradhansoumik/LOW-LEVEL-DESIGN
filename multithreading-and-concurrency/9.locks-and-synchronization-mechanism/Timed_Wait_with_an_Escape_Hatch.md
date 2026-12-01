@@ -107,3 +107,6 @@ public class Main {
 - **Graceful Fallback:** If acquisition fails, the thread can retry, return an error, or take another path.
 - **Acquisition timeout only:** This method limits how long the caller waits. It does not expire a lock already owned by another thread.
 - **Safe Release:** Call `unlock()` only when `lockAcquired` is `true`.
+
+**Reference to Next Section:**
+- [Read-Write Locks](../9.locks-and-synchronization-mechanism/Read_Write_Locks.md)
