@@ -77,3 +77,6 @@ public class Main {
 - The call to `unlock()` belongs in a `finally` block so that the lock is released even if the critical section throws an exception.
 
 Using `ReentrantLock` does not make an already-owned lock expire automatically. Timed methods control how long a waiting thread waits to acquire the lock; they cannot remove the lock from its current owner. Handling an idle owner therefore requires cooperative cancellation, as discussed next.
+
+**Reference Sub-Sections:**
+- [Cooperative_Lock_Expiry.md](../9.locks-and-synchronization-mechanism/Cooperative_Lock_Expiry.md)
