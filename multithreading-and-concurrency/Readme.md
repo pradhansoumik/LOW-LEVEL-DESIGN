@@ -9,6 +9,7 @@
 7. **Thread Pools & ExecutorService** → [Thread Pools & ExecutorService](../multithreading-and-concurrency/7.threadpools-and-executors/Readme.md)
 8. **Thread Safety and Synchronization** → [Thread Safety and Synchronization](../multithreading-and-concurrency/8.thread-safety-and-synchronization/Readme.md)
 9. **Locks & Synchronization Mechanisms** → [Locks & Synchronization Mechanisms](../multithreading-and-concurrency/9.locks-and-synchronization-mechanism/Readme.md)
+10. **Deadlocks and Prevention techniques** → [Deadlocks and Prevention techniques](../multithreading-and-concurrency/10.deadlocks-and-prevention-techniques/Readme.md)
 
 ## Introduction
 
