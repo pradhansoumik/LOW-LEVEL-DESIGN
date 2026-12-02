@@ -10,6 +10,7 @@
 8. **Thread Safety and Synchronization** → [Thread Safety and Synchronization](../multithreading-and-concurrency/8.thread-safety-and-synchronization/Readme.md)
 9. **Locks & Synchronization Mechanisms** → [Locks & Synchronization Mechanisms](../multithreading-and-concurrency/9.locks-and-synchronization-mechanism/Readme.md)
 10. **Deadlocks and Prevention techniques** → [Deadlocks and Prevention techniques](../multithreading-and-concurrency/10.deadlocks-and-prevention-techniques/Readme.md)
+11. **Producer-Consumer Problem** → [Producer-Consumer Problem](../multithreading-and-concurrency/11.producer-consumer-problem/Readme.md)
 
 ## Introduction
 
