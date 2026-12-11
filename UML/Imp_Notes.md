@@ -1,3 +1,5 @@
+## UML Class Diagram & Notations
+
 **Class representation:**
 
    A class in UML is depicted as a rectangle divided into three compartments:
@@ -76,9 +78,8 @@ public abstract class Animal {
 ![img_5.png](img_5.png)
 
 
----
 
-### Relationship Between Classes
+## Relationship Between Classes
 
 **1. Association (USE-A)**
 
